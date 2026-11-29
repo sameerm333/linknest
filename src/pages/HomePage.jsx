@@ -1,7 +1,5 @@
 import Navbar from "../components/Navbar.jsx";
-import DateDisplay from "../components/DateDisplay.jsx";
-import LiveClock from "../components/LiveClock.jsx";
-import LocationTracker from "../components/LocationTracker.jsx";
+import LiveTile from "../components/LiveTile.jsx";
 import Calendar from "../components/Calendar/Calendar.jsx";
 
 function HomePage() {
@@ -9,23 +7,17 @@ function HomePage() {
     <>
       <Navbar />
 
-      <div className="container border  mt-2">
-        <div className="row  border  mt-2">
-          <div className="col-12 col-12 col-lg-6 border ">
-            <div className="list-group list-group-flush">
-              <div className="list-group-item">
-                <LiveClock />
-              </div>
-              <div className="list-group-item  ">
-                <DateDisplay />
-              </div>
-              <div className="list-group-item ">
-                <LocationTracker />
+      <div className="container py-3">
+        <div className="row g-3">
+          <div className="col-12 col-lg-6">
+            <LiveTile />
+          </div>
+          <div className="col-12 col-lg-6">
+            <div className="card h-100 border">
+              <div className="card-body p-4">
+                <Calendar />
               </div>
             </div>
-          </div>
-          <div className="col-12 col-lg-6 border">
-            <Calendar />
           </div>
         </div>
       </div>

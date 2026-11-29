@@ -110,9 +110,8 @@
 
   /* Previous and next month dates */
   :global(.fc-day-other .fc-daygrid-day-number) {
-    color: var(--bs-gray);
+    color: text-body-secondary;
     opacity: 1;
-    font-weight: 500;
   }
 
   /* Hide event section */
