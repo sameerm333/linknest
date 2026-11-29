@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink } from "react-router-dom";
 import ThemeSwitcher from "./ThemeSwitcher";
 
 const Navbar = () => {
@@ -9,17 +9,21 @@ const Navbar = () => {
           <div className="navbar-brand">
             <i className="bi bi-terminal"></i>
           </div>
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
+          {/* Theme toggle + hamburger stay together on the right (always visible) */}
+          <div className="d-flex align-items-center gap-2 ms-auto order-lg-last">
+            <ThemeSwitcher />
+            <button
+              className="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span className="navbar-toggler-icon"></span>
+            </button>
+          </div>
           <div className="collapse navbar-collapse" id="navbarNav">
             <ul className="navbar-nav nav-underline me-auto mb-2 mb-lg-0">
               <li className="nav-item border">
@@ -68,7 +72,6 @@ const Navbar = () => {
                 </NavLink>
               </li>
             </ul>
-            <ThemeSwitcher/>
           </div>
         </div>
       </nav>
