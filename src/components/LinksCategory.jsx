@@ -1,27 +1,36 @@
 import { useState } from "react";
-const LinksCategory = ({ categoryList }) => {
+const LinksCategory = ({ categoryList = [] }) => {
   const [activeLink, setActiveLink] = useState("");
-  const handleLinkClick = (section) => {
-    setActiveLink(section);
+
+  const handleLinkClick = (category) => {
+    setActiveLink(category);
   };
 
   return (
     <>
-      <div className="d-flex flex-nowrap overflow-auto border p-2 p-md-0 flex-lg-wrap">
-        {categoryList.map((category, index) => (
+    <nav
+      aria-label="Category links"
+      className="d-flex flex-nowrap overflow-auto border p-2 p-md-0 flex-lg-wrap"
+    >
+      {categoryList.map((category, index) => {
+        const isActive = activeLink === category;
+        const anchorId = encodeURIComponent(category);
+
+        return (
           <a
             key={index}
-            type="button"
-            className={` btn   border mt-2 mb-2 ms-2 me-2  ${
-              activeLink === category ? "active" : ""
+            href={`#${anchorId}`}
+            aria-current={isActive ? "true" : undefined}
+            className={`btn btn-outline-primary text-nowrap m-2 ${
+              isActive ? "active" : ""
             }`}
-            href={`#${category}`}
             onClick={() => handleLinkClick(category)}
           >
             {category}
           </a>
-        ))}
-      </div>
+        );
+      })}
+    </nav>
     </>
   );
 };
